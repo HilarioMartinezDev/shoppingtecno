@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShoppingTecno — Tienda de Electrónica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="promo-strip">
+    <div class="container promo-inner">
+      <span>Envío gratis desde $150 USD en tecnología seleccionada</span>
+      <span>Hasta 12 cuotas sin interés · Garantía oficial ShoppingTecno</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">ST</span>
+        <div>
+          <strong>ShoppingTecno</strong>
+          <small>Tecno &amp; Hardware</small>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="¿Qué buscas? Ej: laptop, monitor, SSD, audífonos..." />
+        <button id="clearSearchBtn" type="button" class="search-clear" title="Limpiar">✕</button>
+      </div>
+
+      <div class="header-actions">
+        <button id="openCartBtn" class="btn-cart" type="button">
+          <span>Carrito</span>
+          <span id="cartCount" class="cart-pill">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="cat-bar" aria-label="Categorías">
+      <div id="categoryFilters" class="container cat-bar-inner"></div>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <span class="hero-tag">Cyber Tecno · Selección Destacada</span>
+        <h1>Arma tu estación de trabajo con hasta 25% OFF</h1>
+        <p>Laptops, monitores, almacenamiento NVMe, audio y periféricos listos para despacho inmediato.</p>
+        <div class="hero-cta-row">
+          <button id="jumpOffersBtn" type="button" class="btn-accent">Ver ofertas</button>
+          <span class="hero-note">Stock simulado · Carrito persistente</span>
+        </div>
+      </div>
+      <div class="hero-perks">
+        <div class="perk">
+          <strong>Retiro o envío</strong>
+          <span>Cobertura nacional</span>
+        </div>
+        <div class="perk">
+          <strong>Compra segura</strong>
+          <span>Resumen instantáneo</span>
+        </div>
+        <div class="perk">
+          <strong>12 productos</strong>
+          <span>6 categorías activas</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-toolbar">
+      <div>
+        <h2 id="catalogTitle">Todos los productos</h2>
+        <p id="catalogMeta" class="catalog-meta">Mostrando 12 resultados</p>
+      </div>
+
+      <div class="toolbar-controls">
+        <label class="toggle-offers">
+          <input id="onlyOffersCheckbox" type="checkbox" />
+          <span>Solo ofertas</span>
+        </label>
+
+        <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
+          <option value="featured">Ordenar: Destacados</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="discount-desc">Mayor descuento</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <div id="productsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal de detalle rápido -->
+  <div id="quickModal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+      <div id="modalContent" class="modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Carrito lateral -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <h2>Tu carrito</h2>
+        <small id="cartSubtitle" class="muted">0 artículos</small>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div id="shippingBarWrap" class="shipping-bar-wrap">
+      <p id="shippingText" class="shipping-text"></p>
+      <div class="shipping-track">
+        <div id="shippingFill" class="shipping-fill"></div>
+      </div>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="cart-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0</strong>
+      </div>
+      <div class="cart-row">
+        <span>Envío estimado</span>
+        <strong id="cartShipping">Gratis</strong>
+      </div>
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button id="checkoutBtn" class="btn-primary" type="button">Simular compra</button>
+      <button id="clearCartBtn" class="btn-ghost" type="button">Vaciar carrito</button>
+      <p id="checkoutMsg" class="checkout-msg"></p>
+    </div>
+  </aside>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
